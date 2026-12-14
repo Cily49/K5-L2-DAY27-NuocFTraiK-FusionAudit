@@ -1,1 +1,5 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+01,7,4,cam03,P1,calib_step: mốc trước bước nhảy frame 8,hộp chiếu khớp xe
+01,8,4,cam03,P1,calib_step: frame đầu sau bước nhảy,hộp chiếu lệch sang phải so với xe (so với frame 7 đang khớp)
+01,2,3,cam01,P1,size_drift: mốc kích thước ban đầu,dùng làm mốc so sánh với frame 15
+01,15,3,cam01,P1,size_drift: trong đoạn nghi phình 10–19,hộp dài thừa ra so với thân xe (frame 2 thì vừa)

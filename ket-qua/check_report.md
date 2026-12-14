@@ -4,13 +4,13 @@
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| calib_step | 01 | 1 | 0 | 0 | 0 | Chờ kiểm |
+| calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 |
 | moving_only | 03 | 1 | 0 | 0 | 0 | Chờ kiểm |
 | size_plausible | 04 | 1 | 0 | 0 | 0 | Chờ kiểm |
-| size_drift (gồm yaw_flip) | 01, 03 | 2 | 0 | 0 | 0 | Chờ kiểm |
+| size_drift (gồm yaw_flip) | 01, 03 | 2 | 1 | 1 | 0 | 1/1 (03 chờ kiểm) |
 | implied_speed | 03 | 2 | 0 | 0 | 0 | Chờ kiểm |
 | no_support | 04 | 1 | 0 | 0 | 0 | Chờ kiểm |
-| **Tổng** | **01–04** | **8** | **0** | **0** | **0** | **Chờ kiểm** |
+| **Tổng** | **01–04** | **8** | **2** | **2** | **0** | **2/2 (6 cờ chờ kiểm)** |
 
 Bản mặc định và bản ngưỡng của nhóm đều cho 8 cờ giống nhau. Sequence 02 báo 0 cờ. Chênh xe chạy trừ xe đỗ lớn nhất theo frame là 4,48 px ở cam03 frame 1. Mức 6,0 px nằm trên giá trị này và dưới chênh tối thiểu 6,28 px của 03/cam05 đoạn 0–9. Nhóm tăng `moving_speed_ms` từ 1,0 lên 2,0 m/s vì 24 track xe đỗ ở 0,36–0,75 m/s, 1 track ở 0 m/s và 16 track xe chạy bắt đầu ở 6,77 m/s. Phân nhóm và 8 cờ giữ nguyên. Sequence 02 cần kiểm một mẫu nền trên từng camera trước khi đề xuất Release.
 
@@ -53,7 +53,7 @@ CUSUM trên 01/cam03 bắt đầu tích lũy tại frame 8 và báo ở frame 9.
 
 ## 16 lượt đề xuất trên CVAT
 
-Người xem ghi mỗi bộ sequence, frame, camera thực mở vào [nhật ký](audit_log.csv), kèm bí danh và điều quan sát được. Danh sách dưới đây bao phủ 8 cờ, mốc trước hoặc sau và mẫu nền. T1 ở sequence 01 frame 0 là lượt làm quen riêng. Hiện đã ghi 0/30 lượt.
+Người xem ghi mỗi bộ sequence, frame, camera thực mở vào [nhật ký](audit_log.csv), kèm bí danh và điều quan sát được. Danh sách dưới đây bao phủ 8 cờ, mốc trước hoặc sau và mẫu nền. T1 ở sequence 01 frame 0 là lượt làm quen riêng. Hiện đã ghi 4/30 lượt.
 
 | Sequence | Frame | Camera | Track ghi log | Kiểm gì |
 | --- | ---: | --- | ---: | --- |
