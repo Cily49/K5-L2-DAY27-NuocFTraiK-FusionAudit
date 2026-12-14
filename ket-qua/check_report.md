@@ -5,12 +5,12 @@
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 |
-| moving_only | 03 | 1 | 0 | 0 | 0 | Chờ kiểm |
-| size_plausible | 04 | 1 | 0 | 0 | 0 | Chờ kiểm |
-| size_drift (gồm yaw_flip) | 01, 03 | 2 | 1 | 1 | 0 | 1/1 (03 chờ kiểm) |
-| implied_speed | 03 | 2 | 0 | 0 | 0 | Chờ kiểm |
-| no_support | 04 | 1 | 0 | 0 | 0 | Chờ kiểm |
-| **Tổng** | **01–04** | **8** | **2** | **2** | **0** | **2/2 (6 cờ chờ kiểm)** |
+| moving_only | 03 | 1 | 1 | 1 | 0 | 1/1 |
+| size_plausible | 04 | 1 | 1 | 1 | 0 | 1/1 |
+| size_drift | 01, 03 | 2 | 2 | 2 | 0 | 2/2 |
+| implied_speed | 03 | 2 | 2 | 2 | 0 | 2/2 |
+| no_support | 04 | 1 | 1 | 1 | 0 | 1/1 |
+| **Tổng** | **01–04** | **8** | **8** | **8** | **0** | **8/8** |
 
 Bản mặc định và bản ngưỡng của nhóm đều cho 8 cờ giống nhau. Sequence 02 báo 0 cờ. Chênh xe chạy trừ xe đỗ lớn nhất theo frame là 4,48 px ở cam03 frame 1. Mức 6,0 px nằm trên giá trị này và dưới chênh tối thiểu 6,28 px của 03/cam05 đoạn 0–9. Nhóm tăng `moving_speed_ms` từ 1,0 lên 2,0 m/s vì 24 track xe đỗ ở 0,36–0,75 m/s, 1 track ở 0 m/s và 16 track xe chạy bắt đầu ở 6,77 m/s. Phân nhóm và 8 cờ giữ nguyên. Sequence 02 cần kiểm một mẫu nền trên từng camera trước khi đề xuất Release.
 
@@ -50,6 +50,12 @@ Cờ calibration đạt trung vị 1,10° quy đổi từ residual theo frame. C
 Tạo lại: `python scripts/fusion_stats.py --seq ../day27_practice/sequence_01 ../day27_practice/sequence_02 ../day27_practice/sequence_03 ../day27_practice/sequence_04 --thresholds ket-qua/thresholds.yaml`. n là số cặp (frame, track) khớp được detection.
 
 CUSUM trên 01/cam03 bắt đầu tích lũy tại frame 8 và báo ở frame 9. Hồi quy toàn đoạn cho hệ số chặn 13,2 px với dốc −0,13 px/(m/s). Với 03/cam05, hệ số chặn là 1,3 px và hệ số dốc +1,98 px/(m/s). Hai tín hiệu cùng hỗ trợ cách phân biệt ở bảng trên. Recall chờ số lỗi nhóm xác nhận, hiện chưa có mẫu số.
+
+## Kiểm tra đã ghi nhận
+
+P1 đã xác nhận trên CVAT hai cờ seq01: calib_step cam03 (frame 7 và 8, track 4) và size_drift track 3 (frame 2 và 15). P4 đã mở mẫu nền seq02 frame 1 trên ba camera; 0 cờ và hình chiếu khớp.
+
+P3 kiểm tra các cờ còn lại trên ảnh, cuboid và LiDAR: seq03 moving_only cam05, yaw_flip track 2, implied_speed track 4 và 6; seq04 size_plausible track 5 và no_support track 90. Cả 6 cờ phù hợp finding của luật. Nhật ký có 13 dòng lượt/track, trong đó 12 ảnh mới; frame 12 cam01 seq03 dùng chung để kiểm hai track đổi ID. Precision các cờ là 8/8; recall chưa tính vì chưa có nhãn lỗi chuẩn độc lập.
 
 ## 16 lượt đề xuất trên CVAT
 

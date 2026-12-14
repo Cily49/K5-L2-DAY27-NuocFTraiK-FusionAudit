@@ -12,7 +12,7 @@ Nhóm đo 41 track trên bốn sequence. Ngưỡng đề xuất giữ tiêu chí
 
 Ở 01/cam03, frame 8–19, xe đỗ và xe chạy cùng lệch (18,71 và 20,53 px), phù hợp nghi vấn calibration. Ở 03/cam05, frame 0–9, xe đỗ lệch 1,93 px còn xe chạy lệch 12,48 px, phù hợp nghi vấn đồng bộ. CUSUM báo ở frame 9 của 01/cam03 sau khi tích lũy từ frame 8. Hồi quy trên 03/cam05 cho dốc +1,98 px/(m/s). Các giá trị lấy từ detection 2D mô phỏng. Nhóm cần đối chiếu trên CVAT để xác nhận và tính recall.
 
-Bốn task CVAT đã nạp tại localhost. [Nhật ký](../../ket-qua/audit_log.csv) chưa có lượt xem được ghi (0/30). Nhóm có danh sách 16 mẫu để kiểm toàn bộ cờ và mẫu nền.
+Bốn task CVAT đã nạp tại localhost. [Nhật ký](../../ket-qua/audit_log.csv) hiện có 13 dòng lượt/track trên 12 ảnh mới (seq01: 4, seq02: 3, seq03: 4 track-lượt trên 3 ảnh, seq04: 2). P1 đã xác nhận hai cờ seq01; P4 kiểm mẫu nền seq02 trên ba camera; P3 rà sáu cờ seq03/04. Precision cờ đã kiểm là 8/8. Recall chưa tính do chưa có danh sách lỗi chuẩn độc lập.
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
@@ -24,4 +24,4 @@ Tạm Hold 15 tổ hợp camera × sequence. Ưu tiên cam03 của sequence 01 t
 
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 
-Mỗi thành viên bổ sung phần việc thực tế và Exit ticket trong báo cáo cá nhân sau lượt kiểm. Các số đo được tổng hợp với hỗ trợ của AI trên JSON số liệu và mã nguồn. Nhóm sẽ kiểm lại trên CVAT local bằng danh sách mẫu và chỉ ghi kết quả quan sát vào nhật ký.
+P3 Nam giữ nhật ký, phối hợp đối chiếu các cờ, cập nhật báo cáo nhóm và chuẩn bị slide. Báo cáo cá nhân P1 và P3 đã có; P2/P4 cần bổ sung báo cáo và Exit ticket. Các số đo được tổng hợp với hỗ trợ AI trên JSON số liệu và mã nguồn; P1/P2/P3/P4 ghi kết quả quan sát vào nhật ký.
