@@ -2,38 +2,26 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): NuocFTraiK (NUOCFTRAIK)
+- Lớp / Level: L2
+- Nhánh thực hiện: C
+- Repo nhóm: `K5-L2-DAY27-NuocFTraiK-FusionAudit`
 
 ## Thành viên
 
-Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+Dùng cột `Bí danh` (`P1` … `P4`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+|   1 | Lê Tiến Bình | 2A202603346 | — | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố); máy CVAT `sequence_01` |
+|   2 | Chu Tuấn Ngọc | 2A202603234 | — | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, `fusion_stats.py`, giữ tên tệp, chạy `sequence_05`); máy CVAT `sequence_03` |
+|   3 | Ninh Hải Nam | 2A202603276 | — | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt) kiêm Điều phối (giữ giờ, 5 slide `present.pdf`); máy CVAT `sequence_04` |
+|   4 | Trần Thu Huyền | 2A202603274 | — | P4 | Trưởng QC (`qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số); máy CVAT `sequence_02` |
 
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
-
-Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+Chia sequence: seq01 → P1, seq02 → P4, seq03 → P2, seq04 → P3; sequence 05 mở trên máy P2. Ai cần xem ảnh của sequence nào thì sang máy đó. Chỉ P3 ghi `audit_log.csv`.
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
-
-## Cá nhân
-
-Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng:
-
-```text
-report/team/MSSV_HoTen.md
-```
-
-Ví dụ: `report/team/2A20260001_NguyenVanAn.md`.
+- Xe đỗ track: 1, 2, 3, 4, 5, 6 (tốc độ 0,36–0,58 m/s theo `track_health_01.csv`)
+- Xe chạy track: 7, 8, 9, 10 (tốc độ 6,77–13,36 m/s)
+- Nhân chứng đang bất đồng (nếu có): theo số liệu, ở frame 0 cả 3 camera có độ lệch trung vị 1,2–1,5 px (lớn nhất 3,4 px), nên điểm LiDAR, ảnh và cuboid đồng ý. Bất đồng chỉ bắt đầu từ frame 8 trên cam03 (lệch ~19 px). Nhóm xác nhận lại bằng mắt khi mở job `D27-NUOCFTRAIK-seq01` trên CVAT.

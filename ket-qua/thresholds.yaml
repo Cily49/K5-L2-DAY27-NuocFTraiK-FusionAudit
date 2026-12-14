@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng của nhóm. Mỗi dòng một lý do lấy từ track_health_0N.csv.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: trên các camera sạch, trung vị lệch theo frame ≤ 6.9 px (0.39°) và chỉ vượt lẻ 1 frame; seq01 cam03 giữ ~19 px (1.1°) suốt 12 frame 8–19, nên 3 frame lọc được nhiễu mà vẫn bắt được bước nhảy
+moving_px: 6.0          # lý do: trên 11 camera sạch, khoảng cách (xe chạy − xe đỗ) lớn nhất ≈ 4.5 px và chỉ trong 1 frame; seq03 cam05 cách 9–13 px liền frame 0–9, nên 6 px nằm giữa hai nhóm
+moving_speed_ms: 2.0    # lý do: 24 track xe đỗ (không tính box ma seq04 t90) có speed_ms 0.36–0.75, 16 track xe chạy 6.77–13.36; đặt 2.0 để cách xe đỗ nhiều hơn mức mặc định 1.0 mà vẫn tính xe chạy chậm là xe chạy
+size_cv: 0.05           # lý do: 37/41 track size_cv = 0, seq03 t4/t6 = 0.021 (dao động 4.4%, đi kèm cú nhảy ID), seq01 t3 = 0.111 (lệch 25%); 2×0.05 = 10% tách được drift thật khỏi phần còn lại
+yaw_jump_deg: 120       # lý do: max_yaw_jump_deg chỉ có hai giá trị, 0° (40 track) và 180° (seq03 t2); ngưỡng 120 nằm giữa và chịu được yaw xe rẽ (< 30°/frame)
+v_max_car_ms: 50        # lý do: tốc độ tức thời lớn nhất của các track bình thường ≤ 14.1 m/s, seq03 t4/t6 nhảy 84 m/s ở frame 11→12; 50 cách xa cả hai nhóm
+no_support_frames: 3    # lý do: mọi track thật có ≥ 336 điểm LiDAR ở mọi frame; seq04 t90 có 0 điểm suốt 8 frame; cần 3 frame liên tiếp để bỏ qua che khuất ngắn
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
