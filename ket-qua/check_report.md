@@ -12,11 +12,11 @@
 | no_support | 04 | 1 | 0 | 0 | 0 | Chờ kiểm |
 | **Tổng** | **01–04** | **8** | **0** | **0** | **0** | **Chờ kiểm** |
 
-Bản mặc định và bản ngưỡng đề xuất đều cho 8 cờ giống nhau. Trên sequence 02, bộ luật báo 0 cờ. Chênh xe chạy trừ xe đỗ lớn nhất theo frame là 4,48 px ở cam03 frame 1. Đặt `moving_px` từ 6,0 xuống 5,5 px để tăng độ nhạy mà vẫn cao hơn mức nền 4,48 px. Ở 03/cam05, frame 11 vượt ngưỡng mới 5,5 px nhưng đứng riêng, nên yêu cầu 3 frame liên tiếp loại điểm đó. 765/767 bước dịch chuyển có tốc độ ≤14,07 m/s, hai bước còn lại trên 84 m/s. Hạ `v_max_car_ms` từ 50 xuống 45 m/s vẫn giữ khoảng cách với cả hai nhóm. Sequence 02 cần kiểm một mẫu nền trên từng camera trước khi đề xuất Release.
+Bản mặc định và bản ngưỡng của nhóm đều cho 8 cờ giống nhau. Sequence 02 báo 0 cờ. Chênh xe chạy trừ xe đỗ lớn nhất theo frame là 4,48 px ở cam03 frame 1. Mức 6,0 px nằm trên giá trị này và dưới chênh tối thiểu 6,28 px của 03/cam05 đoạn 0–9. Nhóm tăng `moving_speed_ms` từ 1,0 lên 2,0 m/s vì 24 track xe đỗ ở 0,36–0,75 m/s, 1 track ở 0 m/s và 16 track xe chạy bắt đầu ở 6,77 m/s. Phân nhóm và 8 cờ giữ nguyên. Sequence 02 cần kiểm một mẫu nền trên từng camera trước khi đề xuất Release.
 
 ## Calibration và đồng bộ thời gian
 
-Đo khoảng cách tâm hình chiếu cuboid tới tâm detection 2D gần nhất. Bảng dùng trung vị của các cặp ghép trong đoạn, phân loại xe theo tốc độ trung vị của track với ngưỡng 1,0 m/s. Số trong ngoặc là số cặp ghép.
+Đo khoảng cách tâm hình chiếu cuboid tới tâm detection 2D gần nhất. Bảng dùng trung vị của các cặp ghép trong đoạn, phân loại xe theo tốc độ trung vị của track với ngưỡng 2,0 m/s. Số trong ngoặc là số cặp ghép.
 
 | Sequence / camera | Frame | Xe đỗ (px) | Xe chạy (px) | Nhận định từ số liệu |
 | --- | --- | ---: | ---: | --- |
@@ -29,6 +29,27 @@ Bản mặc định và bản ngưỡng đề xuất đều cho 8 cờ giống n
 | 02 / cam05 | 0–19 | 2,07 (80) | 2,50 (60) | Mẫu nền |
 
 Cờ calibration đạt trung vị 1,10° quy đổi từ residual theo frame. Cờ đồng bộ đạt chênh trung vị theo frame 9,7 px, dùng trung vị của các chênh theo frame. Khi soi, kiểm tra cả xe đỗ lẫn xe chạy trên cùng ảnh và ưu tiên xe ở xa mép ảnh để giảm nhầm ghép.
+
+## Nhánh C · CUSUM và hồi quy theo tốc độ
+
+| seq | cam | xe đỗ px (n) | xe chạy px (n) | chạy − đỗ | CUSUM bắt đầu / báo | a (px) | b (px per m/s) |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
+| 01 | cam01 | 2.4 (120) | 2.0 (69) | -0.4 | — | 2.8 | -0.00 |
+| 01 | cam03 | 15.8 (80) | 13.3 (69) | -2.6 | 8 / 9 | 13.2 | -0.13 |
+| 01 | cam05 | 2.4 (100) | 2.2 (60) | -0.3 | — | 2.7 | +0.00 |
+| 02 | cam01 | 1.7 (100) | 2.3 (70) | +0.6 | — | 2.1 | +0.06 |
+| 02 | cam03 | 1.6 (60) | 3.1 (71) | +1.5 | — | 2.1 | +0.11 |
+| 02 | cam05 | 2.1 (80) | 2.5 (60) | +0.4 | — | 2.5 | +0.03 |
+| 03 | cam01 | 2.2 (120) | 1.7 (69) | -0.5 | — | 2.8 | -0.04 |
+| 03 | cam03 | 2.1 (80) | 2.2 (69) | +0.2 | — | 2.2 | +0.04 |
+| 03 | cam05 | 2.1 (100) | 9.6 (61) | +7.5 | — | 1.3 | +1.98 |
+| 04 | cam01 | 2.6 (120) | 2.1 (76) | -0.5 | — | 4.1 | -0.08 |
+| 04 | cam03 | 1.8 (60) | 2.9 (76) | +1.1 | — | 2.3 | +0.09 |
+| 04 | cam05 | 3.1 (80) | 2.3 (63) | -0.8 | — | 4.0 | -0.12 |
+
+Tạo lại: `python scripts/fusion_stats.py --seq ../day27_practice/sequence_01 ../day27_practice/sequence_02 ../day27_practice/sequence_03 ../day27_practice/sequence_04 --thresholds ket-qua/thresholds.yaml`. n là số cặp (frame, track) khớp được detection.
+
+CUSUM trên 01/cam03 bắt đầu tích lũy tại frame 8 và báo ở frame 9. Hồi quy toàn đoạn cho hệ số chặn 13,2 px với dốc −0,13 px/(m/s). Với 03/cam05, hệ số chặn là 1,3 px và hệ số dốc +1,98 px/(m/s). Hai tín hiệu cùng hỗ trợ cách phân biệt ở bảng trên. Recall chờ số lỗi nhóm xác nhận, hiện chưa có mẫu số.
 
 ## 16 lượt đề xuất trên CVAT
 
@@ -52,3 +73,7 @@ Người xem ghi mỗi bộ sequence, frame, camera thực mở vào [nhật ký
 | 03 | 12 | cam01 | 6 | Kiểm hai ID có đổi chỗ hay chỉ một cuboid nhảy. Hai cờ khoảng 84 m/s |
 | [04](http://localhost:8080/tasks/15) | 8 | cam01 | 5 | Đối chiếu cuboid dài 9,50 m với thân xe và điểm LiDAR |
 | 04 | 8 | cam05 | 90 | Kiểm vùng box có xe thật không. Số điểm phía trên nền trong box bằng 0 |
+
+## Kiểm lại số liệu
+
+Claude và Codex hỗ trợ xử lý số liệu và mã nguồn. Nhóm sẽ xem các mẫu trên CVAT local, ghi tìm thấy bằng chữ và so lại với số đo trước khi chốt từng cờ.
