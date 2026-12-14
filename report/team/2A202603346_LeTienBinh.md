@@ -25,8 +25,8 @@
   - Lệch bắt đầu đúng ở frame mà số liệu báo (trung vị 18,71 px với xe đỗ, 20,53 px với xe chạy), và cả xe đỗ lẫn xe chạy cùng lệch. Kết luận: cờ **đúng**, lỗi nằm ở calibration của camera chứ không ở nhãn.
   - Cờ `size_drift` của track 3 (cam01) cũng **đúng**: ở frame 15 hộp dài thừa so với thân xe, ở frame 2 thì vừa.
 - **Một lần đổi ý khi thấy số liệu mới:**
-  - Lần đầu mở seq02 frame 1, Bình thấy hai hộp chồng lên nhau và nghĩ là lỗi.
-  - Sau đó so với số liệu: seq02 không có cờ nào, chênh xe chạy – xe đỗ lớn nhất chỉ 4,48 px, dưới ngưỡng 6 px. Bình ẩn các track khác để xem riêng từng xe và thấy chỗ chồng là do hai xe đứng sát nhau theo phối cảnh, mỗi hộp vẫn ôm đúng xe của nó.
+  - Lần đầu mở seq02 frame 1, thấy hai hộp chồng lên nhau và nghĩ là lỗi.
+  - Sau đó so với số liệu: seq02 không có cờ nào, chênh xe chạy – xe đỗ lớn nhất chỉ 4,48 px, dưới ngưỡng 6 px. Ẩn các track khác để xem riêng từng xe và thấy chỗ chồng là do hai xe đứng sát nhau theo phối cảnh, mỗi hộp vẫn ôm đúng xe của nó.
   - Kết luận đổi thành: mẫu nền khớp.
 - **Dấu hiệu tin nhất để phân biệt calibration và đồng bộ:** so xe đỗ với xe chạy trên cùng camera, cùng frame.
   - **Cả hai lệch cùng hướng, cùng cỡ** là lỗi calibration, như seq01 cam03 (18,7 so với 20,5 px).
