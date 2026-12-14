@@ -16,7 +16,7 @@ Bốn task CVAT đã nạp tại localhost. [Nhật ký](../../ket-qua/audit_log
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Sequence 05 chạy đúng một lần với ngưỡng và mã tại tag `lock-d27` (`6a0971f`). [Bảng hold-out](../../ket-qua/flags_holdout.csv) ghi 3 cờ tự động. Cam01 có cờ calibration 0,75° ở frame 12–19. Track 3 và 8 nhảy lần lượt 95 và 91 m/s khi chuyển từ frame 14 sang 15. Hai cờ tốc độ cần kiểm cùng nhau để xác định có đổi ID hay không. Cả ba cờ hold-out đang chờ đối chiếu CVAT.
+Sequence 05 chạy đúng một lần với ngưỡng và mã tại tag `lock-d27` (`6a0971f`). [Bảng hold-out](../../ket-qua/flags_holdout.csv) ghi 3 cờ tự động. Cam01 có cờ calibration 0,75° ở frame 12–19. Track 3 và 8 nhảy lần lượt 95 và 91 m/s khi chuyển từ frame 14 sang 15. P2 xác nhận cả ba cờ trên CVAT. Ở cam01 frame 12, xe đỗ track 2 và xe chạy track 7 cùng lệch. Qua frame 14→15, hai xe vẫn ở gần vị trí cũ và ID 3, 8 đổi chỗ, nên hai cờ tốc độ cùng chỉ một lỗi đổi ID.
 
 ## 4. Quyết định bàn giao và điều kiện
 

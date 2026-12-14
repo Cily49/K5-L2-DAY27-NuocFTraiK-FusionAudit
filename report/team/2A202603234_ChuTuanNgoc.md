@@ -19,7 +19,7 @@ Sau khi so thêm frame 9 và 10, tôi thu hẹp kết luận bằng mắt xuốn
 
 ## 3. Hold-out sequence 05
 
-Codex hỗ trợ chạy bộ luật đúng một lần với ngưỡng khóa tại tag `lock-d27` (commit `6a0971f`). Bộ luật báo calibration **0,75°** trên cam01 ở frame 12–19, cùng hai cờ tốc độ **95 m/s** cho track 3 và **91 m/s** cho track 8 qua frame 14→15. Ba cờ đang chờ đối chiếu CVAT.
+Codex hỗ trợ chạy bộ luật đúng một lần với ngưỡng khóa tại tag `lock-d27` (commit `6a0971f`). Bộ luật báo calibration **0,75°** trên cam01 ở frame 12–19, cùng hai cờ tốc độ **95 m/s** cho track 3 và **91 m/s** cho track 8 qua frame 14→15. Tôi xem cam01 ở frame 11 và 12. Từ frame 12, cả cuboid xe đỗ track 2 và xe chạy track 7 cùng lệch so với khối màu, phù hợp lỗi calibration. Qua frame 14 sang 15, hai xe vẫn ở gần vị trí cũ nhưng thuộc tính `track_id` 3 và 8 đổi chỗ. Tôi xác nhận cả ba cờ. Hai cờ tốc độ cùng chỉ một lỗi đổi ID.
 
 ## 4. Bằng chứng
 
