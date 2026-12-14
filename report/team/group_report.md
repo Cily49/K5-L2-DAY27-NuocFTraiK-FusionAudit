@@ -16,7 +16,7 @@ Bốn task CVAT đã nạp tại localhost. [Nhật ký](../../ket-qua/audit_log
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Chờ xác nhận T3 và tag `lock-d27`, sau đó mới nhận gói hold-out của coach và chạy sequence 05 đúng một lần.
+Sequence 05 chạy đúng một lần với ngưỡng và mã tại tag `lock-d27` (`6a0971f`). [Bảng hold-out](../../ket-qua/flags_holdout.csv) ghi 3 cờ tự động. Cam01 có cờ calibration 0,75° ở frame 12–19. Track 3 và 8 nhảy lần lượt 95 và 91 m/s khi chuyển từ frame 14 sang 15. Hai cờ tốc độ cần kiểm cùng nhau để xác định có đổi ID hay không. Cả ba cờ hold-out đang chờ đối chiếu CVAT.
 
 ## 4. Quyết định bàn giao và điều kiện
 
@@ -24,4 +24,4 @@ Tạm Hold 15 tổ hợp camera × sequence. Ưu tiên cam03 của sequence 01 t
 
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 
-P3 Nam giữ nhật ký, phối hợp đối chiếu các cờ, cập nhật báo cáo nhóm và chuẩn bị slide. Báo cáo cá nhân P1 và P3 đã có; P2/P4 cần bổ sung báo cáo và Exit ticket. Các số đo được tổng hợp với hỗ trợ AI trên JSON số liệu và mã nguồn; P1/P2/P3/P4 ghi kết quả quan sát vào nhật ký.
+P3 Nam giữ nhật ký, phối hợp đối chiếu cờ, cập nhật báo cáo nhóm và chuẩn bị slide. P2 Ngọc gửi quan sát seq03 vào phòng `lab27` ở tin #152 và phụ trách lần chạy hold-out. Báo cáo cá nhân và Exit ticket của bốn thành viên nằm cùng thư mục. Nhóm dùng AI để tổng hợp JSON số liệu và kiểm mã nguồn, sau đó đối chiếu kết quả trên CVAT.

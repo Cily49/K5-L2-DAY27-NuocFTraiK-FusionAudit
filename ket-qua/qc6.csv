@@ -11,6 +11,6 @@ sequence_03,cam05,,chua_kiem,0,0,,Hold,"So xe đỗ và xe chạy ở frame 4, 9
 sequence_04,cam01,,chua_kiem,0,0,,Hold,"Đối chiếu box track 5 dài 9,50 m với ảnh và LiDAR ở frame 8."
 sequence_04,cam03,,chua_kiem,0,0,,Hold,Kiểm mẫu cam03 để đánh giá bàn giao riêng camera này.
 sequence_04,cam05,,chua_kiem,0,0,,Hold,Kiểm track 90 ở frame 8 và đối chiếu phạm vi ảnh của track 5.
-sequence_05,cam01,,chua_kiem,0,0,,Hold,Nhận gói hold-out và đánh giá camera sau lần chạy duy nhất trên ngưỡng đã khóa.
-sequence_05,cam03,,chua_kiem,0,0,,Hold,Nhận gói hold-out và đánh giá camera sau lần chạy duy nhất trên ngưỡng đã khóa.
-sequence_05,cam05,,chua_kiem,0,0,,Hold,Nhận gói hold-out và đánh giá camera sau lần chạy duy nhất trên ngưỡng đã khóa.
+sequence_05,cam01,12,chua_kiem,0,0,,Hold,"Xác minh cờ calibration 0,75° từ frame 12 bằng mẫu xe đỗ và xe chạy."
+sequence_05,cam03,,chua_kiem,0,0,,Hold,Kiểm mẫu hình chiếu cam03 và xem track 3 và 8 ở ranh 14–15 nếu chúng xuất hiện.
+sequence_05,cam05,,chua_kiem,0,0,,Hold,Kiểm mẫu hình chiếu cam05 và xem track 3 và 8 ở ranh 14–15 nếu chúng xuất hiện.

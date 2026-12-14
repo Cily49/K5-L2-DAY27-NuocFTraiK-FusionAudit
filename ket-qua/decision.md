@@ -1,6 +1,6 @@
 # Quyết định bàn giao · Day 27
 
-Quyết định tạm thời dựa trên số đo của nhánh C. Giữ **Hold** cho các camera chưa đối chiếu ảnh và cho sequence 05 đang chờ mở. Điều kiện dưới đây nêu phạm vi cần kiểm trước khi chuyển sang Release hoặc Rework.
+Quyết định tạm thời dựa trên số đo của nhánh C. Sequence 05 đã chạy trên ngưỡng khóa và đang **Hold** để chờ đối chiếu CVAT. Điều kiện dưới đây nêu phạm vi cần kiểm trước khi chuyển sang Release hoặc Rework.
 
 | Sequence | Đơn vị | Quyết định | Bằng chứng định lượng | Điều kiện |
 | --- | --- | --- | --- | --- |
@@ -13,6 +13,8 @@ Quyết định tạm thời dựa trên số đo của nhánh C. Giữ **Hold**
 | 04 | Track 5, frame 0–19 | Hold | Dài 9,50 m so với giới hạn trên 6,00 m | So thân xe và điểm LiDAR ở cam01. Nếu vượt thân xe, Rework mã LBL rồi kiểm lại chiều dài và độ ôm hộp |
 | 04 | Track 90, frame 4–11 | Hold | 0 điểm LiDAR trên nền trong box ở 8 frame liên tiếp | So vùng chiếu trên cam05 và loại khả năng che khuất. Nếu xác nhận box ma, Rework mã LBL hoặc MDL theo nguồn gán rồi kiểm lại vùng đã sửa |
 | 01, 03, 04 | Các đoạn và camera còn lại | Hold | Cờ tự động tập trung vào các camera/track bên trên | So mẫu tại các phần chưa kiểm của từng camera trước khi xét Release |
-| 05 | cam01, cam03, cam05 | Hold | Chờ gói hold-out sau mốc khóa | Hoàn tất xác nhận T3, tạo tag `lock-d27`, chạy seq 05 đúng một lần và đánh giá kết quả theo camera |
+| 05 | cam01, frame 12–19 | Hold | Calibration 0,75° so với giới hạn 0,50° | So một xe đỗ và một xe chạy trước và sau frame 12. Nếu cả hai cùng lệch, xác nhận nguyên nhân SNS và yêu cầu hiệu chuẩn lại |
+| 05 | Track 3 và 8, ranh frame 14–15 | Hold | Hai bước nhảy 95 và 91 m/s | Theo hai xe qua cùng ranh frame để phân biệt đổi ID với cuboid bị đặt nhầm |
+| 05 | cam03 và cam05 | Hold | 0 cờ gắn riêng với hai camera | Kiểm mẫu hình chiếu từng camera và xác định phạm vi của hai track bị cờ tốc độ trước khi xét Release |
 
 Mã nguyên nhân nêu trên là giả thuyết có điều kiện. [Phiếu QC 6](qc6.csv) để trống mã nguyên nhân trong lúc chờ xác nhận.
