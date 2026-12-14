@@ -3,3 +3,6 @@ seq,frame,track_id,cam,reviewer,reason,finding
 01,8,4,cam03,P1,calib_step: frame đầu sau bước nhảy,hộp chiếu lệch sang phải so với xe (so với frame 7 đang khớp)
 01,2,3,cam01,P1,size_drift: mốc kích thước ban đầu,dùng làm mốc so sánh với frame 15
 01,15,3,cam01,P1,size_drift: trong đoạn nghi phình 10–19,hộp dài thừa ra so với thân xe (frame 2 thì vừa)
+02,1,7,cam01,P4,mẫu nền seq02 (0 cờ; chênh xe chạy–đỗ lớn nhất 4.48 px ở cam03 f1),hộp chiếu track 7 và xe đỗ khớp xe; không thấy dời 
+02,1,7,cam03,P4,mẫu nền seq02 (0 cờ; chênh xe chạy–đỗ lớn nhất 4.48 px ở cam03 f1),hộp chiếu track 7 và xe đỗ khớp xe; không thấy dời 
+02,1,7,cam05,P4,mẫu nền seq02 (0 cờ; chênh xe chạy–đỗ lớn nhất 4.48 px ở cam03 f1),hộp chiếu track 7 và xe đỗ khớp xe; không thấy dời

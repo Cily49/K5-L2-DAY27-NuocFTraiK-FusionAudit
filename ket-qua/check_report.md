@@ -53,7 +53,7 @@ CUSUM trên 01/cam03 bắt đầu tích lũy tại frame 8 và báo ở frame 9.
 
 ## 16 lượt đề xuất trên CVAT
 
-Người xem ghi mỗi bộ sequence, frame, camera thực mở vào [nhật ký](audit_log.csv), kèm bí danh và điều quan sát được. Danh sách dưới đây bao phủ 8 cờ, mốc trước hoặc sau và mẫu nền. T1 ở sequence 01 frame 0 là lượt làm quen riêng. Hiện đã ghi 4/30 lượt.
+Người xem ghi mỗi bộ sequence, frame, camera thực mở vào [nhật ký](audit_log.csv), kèm bí danh và điều quan sát được. Danh sách dưới đây bao phủ 8 cờ, mốc trước hoặc sau và mẫu nền. T1 ở sequence 01 frame 0 là lượt làm quen riêng. Hiện đã ghi 7/30 lượt.
 
 | Sequence | Frame | Camera | Track ghi log | Kiểm gì |
 | --- | ---: | --- | ---: | --- |
