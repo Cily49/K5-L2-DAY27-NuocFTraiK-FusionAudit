@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,chua_kiem,0,0,,Hold,Kiểm kích thước track 3 ở frame 6 và 12 rồi so mẫu ngoài đoạn cờ.
+sequence_01,cam03,8,chua_kiem,0,0,,Hold,"So hai nhóm xe ở frame 7, 8 và 19. Xác minh bước nhảy và hướng lệch."
+sequence_01,cam05,,chua_kiem,0,0,,Hold,So mẫu cam05 và xác định hình chiếu trên đoạn track 3 từ frame 10.
+sequence_02,cam01,,chua_kiem,0,0,,Hold,So mẫu nền cam01 frame 1 trước khi xét Release.
+sequence_02,cam03,,chua_kiem,0,0,,Hold,"So mẫu nền cam03 frame 1 có chênh 4,48 px trước khi xét Release."
+sequence_02,cam05,,chua_kiem,0,0,,Hold,So mẫu nền cam05 frame 1 trước khi xét Release.
+sequence_03,cam01,,chua_kiem,0,0,,Hold,Theo track 4 và 6 qua frame 11–12 để kiểm đổi ID.
+sequence_03,cam03,,chua_kiem,0,0,,Hold,Xác minh hướng đầu xe track 2 trong frame 6–9 và so hai ID ở biên 11–12.
+sequence_03,cam05,,chua_kiem,0,0,,Hold,"So xe đỗ và xe chạy ở frame 4, 9 và 10. Kiểm timestamp nếu xác nhận lệch đồng bộ."
+sequence_04,cam01,,chua_kiem,0,0,,Hold,"Đối chiếu box track 5 dài 9,50 m với ảnh và LiDAR ở frame 8."
+sequence_04,cam03,,chua_kiem,0,0,,Hold,Kiểm mẫu cam03 để đánh giá bàn giao riêng camera này.
+sequence_04,cam05,,chua_kiem,0,0,,Hold,Kiểm track 90 ở frame 8 và đối chiếu phạm vi ảnh của track 5.
+sequence_05,cam01,,chua_kiem,0,0,,Hold,Nhận gói hold-out và đánh giá camera sau lần chạy duy nhất trên ngưỡng đã khóa.
+sequence_05,cam03,,chua_kiem,0,0,,Hold,Nhận gói hold-out và đánh giá camera sau lần chạy duy nhất trên ngưỡng đã khóa.
+sequence_05,cam05,,chua_kiem,0,0,,Hold,Nhận gói hold-out và đánh giá camera sau lần chạy duy nhất trên ngưỡng đã khóa.

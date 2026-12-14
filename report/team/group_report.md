@@ -2,29 +2,26 @@
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm: ...
-- Nhánh thực hiện: A / B / C
+- Tên nhóm: Nước F Trái K · L2
+- Nhánh thực hiện: A
 - Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md)
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định
 
-- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`
-- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`
-- Quỹ lượt mở ảnh đã dùng: `... / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`)
+Nhóm đo 41 track trên bốn sequence. Ngưỡng đề xuất giữ tiêu chí calibration ở 0,5°, đặt chênh xe chạy–xe đỗ ở 5,5 px và tốc độ nhảy ID ở 45 m/s. Sáu luật báo 8 cờ, theo thứ tự sequence 01–04 là 2, 0, 4 và 2. Mức nền của sequence 02 và lý do từng ngưỡng nằm trong [bảng kiểm tra](../../ket-qua/check_report.md) và [ngưỡng đề xuất](../../ket-qua/thresholds.yaml).
+
+Ở 01/cam03, frame 8–19, xe đỗ và xe chạy cùng lệch (18,71 và 20,53 px), phù hợp nghi vấn calibration. Ở 03/cam05, frame 0–9, xe đỗ lệch 1,93 px còn xe chạy lệch 12,48 px, phù hợp nghi vấn đồng bộ. Các giá trị lấy từ detection 2D mô phỏng, cần nhóm đối chiếu trực tiếp trên CVAT để xác nhận.
+
+Bốn task CVAT đã nạp tại localhost. [Nhật ký](../../ket-qua/audit_log.csv) chưa có lượt xem được ghi (0/30). Nhóm có danh sách 16 mẫu để kiểm toàn bộ cờ và mẫu nền.
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
-
-...
+Chờ xác nhận T3 và tag `lock-d27`, sau đó mới nhận gói hold-out của coach và chạy sequence 05 đúng một lần.
 
 ## 4. Quyết định bàn giao và điều kiện
 
-Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`):
-
-...
+Tạm Hold 15 tổ hợp camera × sequence. Ưu tiên cam03 của sequence 01 từ frame 8, cam05 của sequence 03 trong frame 0–9 và các track nêu trong [quyết định bàn giao](../../ket-qua/decision.md). [Phiếu QC 6](../../ket-qua/qc6.csv) ghi điều kiện mở Hold cho từng camera.
 
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 
-- Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
-- Nếu có làm phần cộng điểm Xưởng tính năng CVAT: xem `ket-qua/cvat_features.md` và mã trong `ket-qua/tinh-nang/`.
+Mỗi thành viên bổ sung phần việc thực tế và Exit ticket trong báo cáo cá nhân sau lượt kiểm. Các số đo được tổng hợp với hỗ trợ của AI trên JSON số liệu và mã nguồn. Nhóm sẽ kiểm lại trên CVAT local bằng danh sách mẫu và chỉ ghi kết quả quan sát vào nhật ký.

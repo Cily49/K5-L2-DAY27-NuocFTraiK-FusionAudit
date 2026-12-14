@@ -2,31 +2,29 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): Nước F Trái K (`NUOCFTRAIK`)
+- Lớp / Level: L2
+- Nhánh thực hiện: A
+- Repo nhóm: `K5-L2-DAY27-NuocFTraiK-FusionAudit`
 
 ## Thành viên
 
-Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+Danh sách theo Day 26 và bí danh theo Day 25. Email và phân công Day 27 chờ nhóm xác nhận. Dùng bí danh khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
-
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
+|   1 | Lê Tiến Bình | 2A202603346 | Chờ xác nhận | P1 | Trưởng nhật ký và điều phối, giữ quỹ 30 lượt và tổng hợp slide |
+|   2 | Chu Tuấn Ngọc | 2A202603234 | Chờ xác nhận | P2 | Chạy `labkit` và `fusion_checks_l2.py`, quản lý tệp kết quả |
+|   3 | Trần Thu Huyền | 2A202603274 | Chờ xác nhận | P3 | Trưởng guideline, chốt ngưỡng và lý do từ phân bố |
+|   4 | Ninh Hải Nam | 2A202603276 | Chờ xác nhận | P4 | Trưởng QC, soát bằng chứng và điều kiện bàn giao |
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ chọn để đối chiếu là track `4`, tốc độ trung vị 0,36 m/s.
+- Xe chạy chọn để đối chiếu là track `7`, tốc độ trung vị 13,05 m/s.
+- Độ lệch tâm chiếu so với detection 2D theo thứ tự track `4` / `7` là 1,57 / 0,78 px ở `cam01`, 1,27 / 2,95 px ở `cam03` và 2,94 / 2,27 px ở `cam05`. Chờ nhóm đối chiếu ảnh, điểm LiDAR và cuboid trên CVAT để kết luận T1.
 
 ## Cá nhân
 

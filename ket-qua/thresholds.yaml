@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng nhánh A dựa trên sequence_01–04.
+calib_deg: 0.5          # tiêu chí lô cố định, tương đương khoảng 8,73 px ở tâm ảnh
+calib_min_frames: 3     # lý do: chuỗi vượt 0,5° dài 12 frame; ở ngưỡng 5,5 px chỉ có một frame lệch đồng bộ đơn lẻ ngoài đoạn 0–9 của 03/cam05.
+moving_px: 5.5          # lý do: trên sequence_02 chênh trung vị theo frame cao nhất 4,48 px; 03/cam05 frame 0–9 đều từ 6,28 px trở lên.
+moving_speed_ms: 1.0    # lý do: 25/41 track có tốc độ trung vị 0–0,75 m/s; 16 track còn lại từ 6,77 đến 13,36 m/s.
+size_cv: 0.05           # lý do: 38/41 track có CV bằng 0; hai track ở 0,0208–0,0210 và một track ở 0,1111. Ngưỡng luật 2×0,05 tách mức đổi tối đa 4,35% khỏi 25%.
+yaw_jump_deg: 120       # lý do: 40/41 track có bước nhảy yaw tối đa 0° và track 2 của sequence_03 đạt 180°.
+v_max_car_ms: 45        # lý do: 765/767 bước có tốc độ ≤14,07 m/s; hai bước còn lại là 84,44 và 84,46 m/s.
+no_support_frames: 3    # lý do: chỉ track 90 của sequence_04 có dưới 10 điểm, kéo dài 8 frame liên tiếp; giữ 3 để loại hụt điểm ngắn.
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]

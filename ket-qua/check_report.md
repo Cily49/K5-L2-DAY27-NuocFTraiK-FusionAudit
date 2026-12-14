@@ -1,0 +1,54 @@
+# Kiểm tra cờ trên sequence 01–04
+
+## Kết quả tự động và xác nhận CVAT
+
+| Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| calib_step | 01 | 1 | 0 | 0 | 0 | Chờ kiểm |
+| moving_only | 03 | 1 | 0 | 0 | 0 | Chờ kiểm |
+| size_plausible | 04 | 1 | 0 | 0 | 0 | Chờ kiểm |
+| size_drift (gồm yaw_flip) | 01, 03 | 2 | 0 | 0 | 0 | Chờ kiểm |
+| implied_speed | 03 | 2 | 0 | 0 | 0 | Chờ kiểm |
+| no_support | 04 | 1 | 0 | 0 | 0 | Chờ kiểm |
+| **Tổng** | **01–04** | **8** | **0** | **0** | **0** | **Chờ kiểm** |
+
+Bản mặc định và bản ngưỡng đề xuất đều cho 8 cờ giống nhau. Trên sequence 02, bộ luật báo 0 cờ. Chênh xe chạy trừ xe đỗ lớn nhất theo frame là 4,48 px ở cam03 frame 1. Đặt `moving_px` từ 6,0 xuống 5,5 px để tăng độ nhạy mà vẫn cao hơn mức nền 4,48 px. Ở 03/cam05, frame 11 vượt ngưỡng mới 5,5 px nhưng đứng riêng, nên yêu cầu 3 frame liên tiếp loại điểm đó. 765/767 bước dịch chuyển có tốc độ ≤14,07 m/s, hai bước còn lại trên 84 m/s. Hạ `v_max_car_ms` từ 50 xuống 45 m/s vẫn giữ khoảng cách với cả hai nhóm. Sequence 02 cần kiểm một mẫu nền trên từng camera trước khi đề xuất Release.
+
+## Calibration và đồng bộ thời gian
+
+Đo khoảng cách tâm hình chiếu cuboid tới tâm detection 2D gần nhất. Bảng dùng trung vị của các cặp ghép trong đoạn, phân loại xe theo tốc độ trung vị của track với ngưỡng 1,0 m/s. Số trong ngoặc là số cặp ghép.
+
+| Sequence / camera | Frame | Xe đỗ (px) | Xe chạy (px) | Nhận định từ số liệu |
+| --- | --- | ---: | ---: | --- |
+| 01 / cam03 | 0–7 | 1,37 (32) | 2,89 (32) | Nền trước bước nhảy |
+| 01 / cam03 | 8–19 | 18,71 (48) | 20,53 (37) | Hai nhóm cùng lệch từ frame 8. Nghi calibration, mã SNS nếu được xác nhận |
+| 03 / cam05 | 0–9 | 1,93 (50) | 12,48 (35) | Xe chạy lệch nhiều hơn. Nghi đồng bộ, mã SNS nếu được xác nhận |
+| 03 / cam05 | 10–19 | 2,13 (50) | 4,98 (26) | Chênh giảm, cần xem vùng tiếp giáp |
+| 02 / cam01 | 0–19 | 1,70 (100) | 2,31 (70) | Mẫu nền |
+| 02 / cam03 | 0–19 | 1,60 (60) | 3,06 (71) | Mẫu nền |
+| 02 / cam05 | 0–19 | 2,07 (80) | 2,50 (60) | Mẫu nền |
+
+Cờ calibration đạt trung vị 1,10° quy đổi từ residual theo frame. Cờ đồng bộ đạt chênh trung vị theo frame 9,7 px, dùng trung vị của các chênh theo frame. Khi soi, kiểm tra cả xe đỗ lẫn xe chạy trên cùng ảnh và ưu tiên xe ở xa mép ảnh để giảm nhầm ghép.
+
+## 16 lượt đề xuất trên CVAT
+
+Người xem ghi mỗi bộ sequence, frame, camera thực mở vào [nhật ký](audit_log.csv), kèm bí danh và điều quan sát được. Danh sách dưới đây bao phủ 8 cờ, mốc trước hoặc sau và mẫu nền. T1 ở sequence 01 frame 0 là lượt làm quen riêng. Hiện đã ghi 0/30 lượt.
+
+| Sequence | Frame | Camera | Track ghi log | Kiểm gì |
+| --- | ---: | --- | ---: | --- |
+| [01](http://localhost:8080/tasks/12) | 7 | cam03 | 4 | Nền trước bước nhảy. So xe đỗ track 4 với xe chạy track 7 |
+| 01 | 8 | cam03 | 4 | Mốc bắt đầu. So xe đỗ track 4 (18,97 px) với xe chạy track 7 (23,64 px) |
+| 01 | 19 | cam03 | 7 | Cuối đoạn. Xem hai nhóm còn lệch cùng hướng hay không |
+| 01 | 6 | cam01 | 3 | Cuboid dài 4,35 m trước lỗi, xem mũi và đuôi |
+| 01 | 12 | cam01 | 3 | Cuboid dài 5,44 m trong đoạn nghi size drift 10–19 |
+| [02](http://localhost:8080/tasks/13) | 1 | cam01 | 7 | Mẫu nền xe chạy, đối chiếu với xe đỗ |
+| 02 | 1 | cam03 | 7 | Frame có chênh xe chạy–xe đỗ 4,48 px, gần ngưỡng nhất của seq 02 |
+| 02 | 1 | cam05 | 7 | Mẫu nền cùng frame trên camera còn lại |
+| [03](http://localhost:8080/tasks/14) | 4 | cam05 | 7 | Xe chạy track 7 (11,11 px) so với xe đỗ track 4 (2,30 px) |
+| 03 | 9 | cam05 | 7 | Kiểm độ lệch còn tồn tại ở cuối đoạn cờ |
+| 03 | 10 | cam05 | 7 | Qua ranh giới. Đối chiếu xe đỗ và xe chạy khi chênh nhóm xuống 4,08 px |
+| 03 | 7 | cam03 | 2 | So dấu hướng đầu xe và hình chiếu trong đoạn nghi lật yaw 6–9 |
+| 03 | 11 | cam01 | 4 | Ghi vị trí cả track 4 và 6 trước bước nhảy ID |
+| 03 | 12 | cam01 | 6 | Kiểm hai ID có đổi chỗ hay chỉ một cuboid nhảy. Hai cờ khoảng 84 m/s |
+| [04](http://localhost:8080/tasks/15) | 8 | cam01 | 5 | Đối chiếu cuboid dài 9,50 m với thân xe và điểm LiDAR |
+| 04 | 8 | cam05 | 90 | Kiểm vùng box có xe thật không. Số điểm phía trên nền trong box bằng 0 |
